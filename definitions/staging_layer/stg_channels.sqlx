@@ -1,0 +1,10 @@
+config {
+  type: "table",
+  schema: "staging_layer"
+}
+
+SELECT
+  SAFE_CAST(channel_id AS STRING) AS channel_id,
+  LOWER(channel_name)             AS channel_name,
+  LOWER(channel_type)             AS channel_type
+FROM ${ref("channels")}

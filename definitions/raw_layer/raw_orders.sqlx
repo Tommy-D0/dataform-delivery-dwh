@@ -1,0 +1,5 @@
+raw_orders.sqlxconfig {
+  type: "declaration",
+  schema: "raw_layer",
+  name: "orders"
+}
