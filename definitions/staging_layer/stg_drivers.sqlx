@@ -1,0 +1,10 @@
+config {
+  type: "table",
+  schema: "staging_layer"
+}
+
+SELECT
+  SAFE_CAST(driver_id AS STRING) AS driver_id,
+  LOWER(driver_modal)            AS driver_modal,
+  LOWER(driver_type)             AS driver_type
+FROM ${ref("drivers")}

@@ -1,0 +1,5 @@
+defaultProject: delivery-data-warehouse
+defaultDataset: staging_layer
+defaultAssertionDataset: dataform_assertions
+dataformCoreVersion: 3.0.42
+defaultLocation: us-central1

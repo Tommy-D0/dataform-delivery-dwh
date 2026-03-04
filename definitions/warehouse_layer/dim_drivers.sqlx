@@ -1,0 +1,10 @@
+config {
+  type: "table",
+  schema: "warehouse_layer"
+}
+
+SELECT
+  driver_id,
+  driver_modal,
+  driver_type
+FROM ${ref("stg_drivers")}

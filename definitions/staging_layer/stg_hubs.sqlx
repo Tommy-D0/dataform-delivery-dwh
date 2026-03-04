@@ -1,0 +1,13 @@
+config {
+  type: "table",
+  schema: "staging_layer"
+}
+
+SELECT
+  SAFE_CAST(_hub_id AS STRING)  AS hub_id,
+  LOWER(hub_name)              AS hub_name,
+  LOWER(hub_city)              AS hub_city,
+  LOWER(hub_state)             AS hub_state,
+  SAFE_CAST(hub_latitude AS FLOAT64)  AS hub_latitude,
+  SAFE_CAST(hub_longitude AS FLOAT64) AS hub_longitude
+FROM ${ref("hubs")}

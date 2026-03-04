@@ -1,0 +1,13 @@
+config {
+  type: "table",
+  schema: "warehouse_layer"
+}
+
+SELECT
+  hub_id,
+  hub_name,
+  hub_city,
+  hub_state,
+  hub_latitude,
+  hub_longitude
+FROM ${ref("stg_hubs")}

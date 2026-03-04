@@ -1,0 +1,12 @@
+config {
+  type: "table",
+  schema: "staging_layer"
+}
+
+SELECT
+  SAFE_CAST(delivery_id AS STRING)                AS delivery_id,
+  SAFE_CAST(delivery_order_id AS STRING)         AS delivery_order_id,
+  SAFE_CAST(driver_id AS STRING)                 AS driver_id,
+  SAFE_CAST(delivery_distance_meters AS FLOAT64) AS delivery_distance_meters,
+  LOWER(delivery_status)                         AS delivery_status
+FROM ${ref("deliveries")}

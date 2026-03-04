@@ -1,0 +1,13 @@
+config {
+  type: "table",
+  schema: "staging_layer"
+}
+
+SELECT
+  SAFE_CAST(payment_order_id AS STRING)   AS payment_order_id,
+  SAFE_CAST(payment_id AS STRING)         AS payment_id,
+  SAFE_CAST(payment_amount AS FLOAT64)    AS payment_amount,
+  SAFE_CAST(payment_fee AS FLOAT64)       AS payment_fee,
+  LOWER(payment_method)                   AS payment_method,
+  LOWER(payment_status)                   AS payment_status
+FROM ${ref("payments")}
