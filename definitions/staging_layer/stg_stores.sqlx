@@ -1,0 +1,14 @@
+config {
+  type: "table",
+  schema: "staging_layer"
+}
+
+SELECT
+  SAFE_CAST(_store_id AS STRING)         AS store_id,
+  SAFE_CAST(hub_id AS STRING)           AS hub_id,
+  LOWER(store_name)                     AS store_name,
+  LOWER(store_segment)                  AS store_segment,
+  SAFE_CAST(store_plan_price AS FLOAT64) AS store_plan_price,
+  SAFE_CAST(store_latitude AS FLOAT64)   AS store_latitude,
+  SAFE_CAST(store_longitude AS FLOAT64)  AS store_longitude
+FROM ${ref("stores")}

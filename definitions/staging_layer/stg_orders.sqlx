@@ -1,0 +1,40 @@
+config {
+  type: "table",
+  schema: "staging_layer"
+}
+
+SELECT
+  SAFE_CAST(order_id AS STRING)                    AS order_id,
+  SAFE_CAST(payment_order_id AS STRING)           AS payment_order_id,
+  SAFE_CAST(delivery_order_id AS STRING)          AS delivery_order_id,
+  SAFE_CAST(store_id AS STRING)                   AS store_id,
+  SAFE_CAST(channel_id AS STRING)                 AS channel_id,
+
+  LOWER(order_status)                             AS order_status,
+
+  SAFE_CAST(order_amount AS FLOAT64)              AS order_amount,
+  SAFE_CAST(order_delivery_fee AS FLOAT64)        AS order_delivery_fee,
+  SAFE_CAST(order_delivery_cost AS FLOAT64)       AS order_delivery_cost,
+
+  SAFE_CAST(order_created_hour AS INT64)          AS order_created_hour,
+  SAFE_CAST(order_created_minute AS INT64)        AS order_created_minute,
+  SAFE_CAST(order_created_day AS INT64)           AS order_created_day,
+  SAFE_CAST(order_created_month AS INT64)         AS order_created_month,
+  SAFE_CAST(order_created_year AS INT64)          AS order_created_year,
+
+  SAFE.PARSE_TIMESTAMP('%m/%d/%Y %H:%M', NULLIF(order_moment_accepted, ''))        AS order_accepted_at,
+  SAFE.PARSE_TIMESTAMP('%m/%d/%Y %H:%M', NULLIF(order_moment_collected, ''))       AS order_collected_at,
+  SAFE.PARSE_TIMESTAMP('%m/%d/%Y %H:%M', NULLIF(order_moment_in_expedition, ''))   AS order_in_expedition_at,
+  SAFE.PARSE_TIMESTAMP('%m/%d/%Y %H:%M', NULLIF(order_moment_delivering, ''))      AS order_delivering_at,
+  SAFE.PARSE_TIMESTAMP('%m/%d/%Y %H:%M', NULLIF(order_moment_delivered, ''))       AS order_delivered_at,
+  SAFE.PARSE_TIMESTAMP('%m/%d/%Y %H:%M', NULLIF(order_moment_finished, ''))        AS order_finished_at,
+
+  SAFE_CAST(order_metric_collected_time AS FLOAT64)       AS metric_collected_time,
+  SAFE_CAST(order_metric_paused_time AS FLOAT64)          AS metric_paused_time,
+  SAFE_CAST(order_metric_production_time AS FLOAT64)      AS metric_production_time,
+  SAFE_CAST(order_metric_walking_time AS FLOAT64)         AS metric_walking_time,
+  SAFE_CAST(order_metric_expediton_speed_time AS FLOAT64) AS metric_expedition_speed_time,
+  SAFE_CAST(order_metric_transit_time AS FLOAT64)         AS metric_transit_time,
+  SAFE_CAST(order_metric_cycle_time AS FLOAT64)           AS metric_cycle_time
+
+FROM ${ref("orders")}

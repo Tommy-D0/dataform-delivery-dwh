@@ -1,0 +1,46 @@
+config {
+  type: "table",
+  schema: "warehouse_layer"
+}
+
+SELECT
+  o.order_id,
+  o.store_id,
+  o.channel_id,
+  d.driver_id,
+  o.payment_order_id,
+
+  o.order_status,
+  o.order_amount,
+  o.order_delivery_fee,
+  o.order_delivery_cost,
+
+  o.order_created_year,
+  o.order_created_month,
+  o.order_created_day,
+  o.order_accepted_at,
+  o.order_delivered_at,
+  o.order_finished_at,
+
+  o.metric_cycle_time,
+  o.metric_transit_time,
+
+  p.payment_amount,
+  p.payment_fee,
+  p.payment_method,
+
+  del.delivery_distance_meters
+
+FROM ${ref("stg_orders")} o
+
+LEFT JOIN ${ref("stg_payments")} p
+  ON o.payment_order_id = p.payment_order_id
+
+LEFT JOIN ${ref("stg_deliveries")} del
+  ON o.delivery_order_id = del.delivery_order_id
+
+LEFT JOIN ${ref("stg_deliveries")} d2
+  ON o.delivery_order_id = d2.delivery_order_id
+
+LEFT JOIN ${ref("stg_drivers")} d
+  ON d2.driver_id = d.driver_id
